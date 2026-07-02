@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi dulce amada ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- REPRODUCTOR DE MÚSICA DE FONDO -->
+    <audio id="bg-music" src="nuestra-cancion.mp3" loop></audio>
+
+    <!-- PANTALLA DE INICIO: EL SOBRE MÁGICO 3D -->
+    <div id="envelope-screen">
+        <div class="envelope-wrapper">
+            <div class="envelope" id="main-envelope" onclick="abrirSobre()">
+                <div class="flap"></div>
+                <div class="pocket"></div>
+                <div class="letter-preview" id="preview-text">
+                    <p>Para: Anny 🌸</p>
+                </div>
+            </div>
+            <button class="btn-open-envelope" onclick="abrirSobre()">Abrir con Amor ❤️</button>
+        </div>
+    </div>
+
+    <!-- FONDO DE AURORA BOREAL Y CONTENEDORES DE EFECTOS -->
+    <div class="aurora-bg"></div>
+    <div id="stars-container"></div>
+    <div id="shooting-stars-container"></div>
+    <div id="petalos-container"></div>
+
+    <!-- Alerta Flotante Secreta -->
+    <div id="custom-alert" class="alert-hidden" style="display: none;">
+        <div class="alert-content">
+            <span id="alert-text">✨ ¡Cupón activado! ✨</span>
+            <button class="btn-alert" onclick="cerrarAlerta()">¡Súper! 🥰</button>
+        </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="container scroll-reveal" id="main-card" style="display: none; opacity: 0;">
+        
+        <!-- Botón flotante para mutear/desmutear música -->
+        <button id="mute-toggle" onclick="toggleMute()">🎵</button>
+
+        <!-- EFECTO 3D: Foto Giratoria con Corazón Latiente -->
+        <div class="scene3d">
+            <div class="heart-beat">❤️</div>
+            <div class="flip-card" id="card3d" onclick="girarFoto()">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front" id="photo3d"></div>
+                    <div class="flip-card-back">
+                        <div class="back-content">
+                            <h3>Para Anny 🌹</h3>
+                            <p>Cada segundo a tu lado, incluso en la distancia, es mi parte favorita del día. ¡Eres mi persona favorita! 🔒💖</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <h1 class="neon-glow">¡Feliz Mesario, Anny! 🌸</h1>
+
+        <!-- SECCIÓN: CONTADOR DE TIEMPO JUNTOS -->
+        <div class="counter-section scroll-reveal">
+            <p class="counter-title">Tiempo amándote intensamente: ✨</p>
+            <div class="counter-grid">
+                <div class="counter-box"><span id="dias">00</span><p>Días</p></div>
+                <div class="counter-box"><span id="horas">00</span><p>Horas</p></div>
+                <div class="counter-box"><span id="minutos">00</span><p>Minutos</p></div>
+                <div class="counter-box"><span id="segundos">00</span><p>Segundos</p></div>
+            </div>
+        </div>
+
+        <!-- CARTA CON SALUDO DINÁMICO -->
+        <div class="carta scroll-reveal">
+            <h3 id="subtitulo-carta" style="color: #ffd166; font-size: 1.35rem; margin-bottom: 12px; font-family: 'Dancing Script', cursive;"></h3>
+            <p>Hola mi amor, quería hacer algo totalmente diferente para ti. Este pequeño espacio en internet es nuestro rincón secreto, un reflejo de lo mucho que significas en mi vida y del amor tan inmenso que te tengo, mi dulce amada.</p>
+        </div>
+
+        <!-- SECCIÓN: CIELOS CONECTADOS Y ESTADÍSTICAS -->
+        <div class="card-section scroll-reveal">
+            <h3 class="section-title">Bajo el Mismo Cielo 🌎❤️</h3>
+            <p style="font-size: 0.85rem; color: #ffcbd1; margin-bottom: 15px; font-style: italic;">La distancia separa cuerpos, jamás corazones.</p>
+            <div class="cielos-grid">
+                <div class="sky-box sky-lima">
+                    <div class="cloud-anim">☁️</div>
+                    <div class="sky-icon">🌊🏢</div>
+                    <h4>Yo en Lima</h4>
+                    <p class="clock-live" id="hora-lima">00:00:00</p>
+                    <span>Pensándote... 💭</span>
+                </div>
+                <div class="sky-box highlight-sky sky-tarapoto">
+                    <div class="palm-anim">🌴</div>
+                    <div class="sky-icon">☀️🌸</div>
+                    <h4>Tú en Tarapoto</h4>
+                    <p class="clock-live" id="hora-tarapoto">00:00:00</p>
+                    <span>Amándote... 🥰</span>
+                </div>
+            </div>
+
+            <!-- ESTADÍSTICAS DE AMOR KILÓMETROS -->
+            <div class="stats-amor">
+                <div class="stat-item">
+                    <p class="stat-label">Distancia física:</p>
+                    <p class="stat-value"><span class="tachado">966 km</span> → <span class="resaltado">0 cm en mi mente 🧠❤️</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: LÍNEA DE TIEMPO INTERACTIVA -->
+        <div class="card-section scroll-reveal">
+            <h3 class="section-title">Nuestra Historia ✨</h3>
+            <div class="timeline">
+                <div class="timeline-item" onclick="toggleTimeline(this)">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-title">Capítulo 1: El Reencuentre Mágico 🌱</div>
+                    <div class="timeline-content">Todo cambió el día en que me volviste a hablar. Fue uno de los momentos más hermosos e inesperados de mi vida; escuchar de ti otra vez encendió una chispa única. Poco a poco nos fuimos conociendo de verdad, descubriendo nuestros mundos y, sin darnos cuenta, nos enamoramos profundamente hasta que decidimos iniciar esta hermosa relación. Eres mi destino favorito, mi dulce amada.</div>
+                </div>
+                <div class="timeline-item" onclick="toggleTimeline(this)">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-title">Capítulo 2: Nuestra Conexión Única 💻🎮</div>
+                    <div class="timeline-content">Aunque haya kilómetros de distancia entre Lima y Tarapoto, nosotros hemos sabido construir puentes indestructibles. Nuestras citas virtuales son sumamente especiales: las noches de series compartidas, las risas interminables y las horas disfrutando de nuestros juegos nos unen de una forma mágica. No importa dónde estemos físicamente, nuestras almas están completamente conectadas.</div>
+                </div>
+                <div class="timeline-item" onclick="toggleTimeline(this)">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-title">Capítulo 3: Instantes Inolvidables ✈️❤️</div>
+                    <div class="timeline-content">Esas citas en persona, cuando he ido a visitarte y por fin he podido abrazarte, sostener tu mano y mirar tus ojos directamente, quedan grabadas eternamente en mi corazón. Cada viaje vale completamente la pena solo por ver tu sonrisa y sentirte cerca de mí.</div>
+                </div>
+                <div class="timeline-item" onclick="toggleTimeline(this)">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-title">Capítulo 4: Nuestro Futuro Juntos ♾️🌸</div>
+                    <div class="timeline-content">Hoy celebramos un mes más y quiero que sepas que mi mayor deseo es seguir haciendo mi vida a tu lado. Quiero que continuemos creciendo, superando cualquier distancia y escribiendo más páginas de esta bonita historia. Eres mi refugio, mi paz y la dueña absoluta de mi corazón. ¡Te amo, mi dulce amada!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: CUPONES INTERACTIVOS -->
+        <div class="card-section text-center scroll-reveal">
+            <h3 class="section-title">Tus Cupones de Amor (Ráscale) 🎁</h3>
+            <div class="cupones-grid">
+                <div class="cupon" onclick="mostrarAlerta('🎟️ ¡Cena Juntos activada! Prepárate para comer algo rico conmigo en nuestra próxima cita en persona. 😉', event)">
+                    <div class="cupon-contenido">🎟️ Vale por una Cena Juntos</div>
+                    <div class="cupon-raspa metallic-shimmer">Ráscale aquí</div>
+                </div>
+                <div class="cupon" onclick="mostrarAlerta('🍿 ¡Tarde de Pelis activada! Válido por una noche virtual con muchos mimos y series. 🎬', event)">
+                    <div class="cupon-contenido">🍿 Vale por Tarde de Pelis & Apapachos</div>
+                    <div class="cupon-raspa metallic-shimmer">Ráscale aquí</div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="linea-divisoria">
+
+        <!-- SECCIÓN: PREGUNTA FINAL CORREGIDA -->
+        <div class="pregunta-box scroll-reveal">
+            <h2 id="titulo-pregunta">¿Me dejas seguir haciéndote feliz cada mes? 🥺</h2>
+            <p id="pista-no" style="font-size: 0.85rem; color: #ffcbd1; font-style: italic; opacity: 0; margin-top: -10px; margin-bottom: 15px; transition: 0.3s;"></p>
+            <div class="botones-container">
+                <button class="btn-magic" id="btn-si" onclick="aceptarAmor(event)">¡SÍ, OBVIO! ❤️</button>
+                <button class="btn-no" id="btn-no" onmouseover="moverBotonNo(event)" onclick="moverBotonNo(event)" ontouchstart="moverBotonNo(event)">No 💔</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
